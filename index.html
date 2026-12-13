@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#74158d">
+  <title>SamplePay — Banking UI Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-ribbon">DEMO SIMULATOR · NO REAL MONEY MOVES</div>
+  <main class="phone-shell">
+    <header class="topbar" id="topbar">
+      <button class="icon-btn" id="backBtn" aria-label="Go back">‹</button>
+      <span id="pageTitle">Welcome</span>
+      <button class="icon-btn" id="homeBtn" aria-label="Home">⌂</button>
+    </header>
+
+    <section class="screen active" id="loginScreen">
+      <div class="login-tools"><button class="small-pill">English⌄</button><span>◇</span></div>
+      <div class="brand-mark">S</div>
+      <p class="brand-amharic">ሳምፕል ፔይ</p>
+      <h1>SamplePay</h1>
+      <p class="muted">Welcome back</p>
+      <label class="field pin-field"><span>▣</span><input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="Demo PIN (123456)"></label>
+      <button class="primary gold" id="loginBtn">Login <span>→</span></button>
+      <p class="tiny muted center">Fictional interface for demonstration only.</p>
+    </section>
+
+    <section class="screen" id="homeScreen">
+      <div class="purple-hero">
+        <div class="hello">Hello, <strong>Alex Demo</strong></div>
+        <div class="balance-card">
+          <div class="row between"><span>SamplePay Demo Account</span><span>•••</span></div>
+          <div class="balance">•••••• ETB</div>
+          <div class="muted-light">Savings Account · **** 3071</div>
+          <div class="demo-stamp">SAMPLE DATA</div>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick" data-action="statement"><b>▤</b><span>Mini Statement</span></button>
+        <button class="quick" data-action="cashout"><b>◉</b><span>Cash Out</span></button>
+        <button class="quick" data-action="billshare"><b>⑂</b><span>Bill Share</span></button>
+        <button class="quick" data-action="cards"><b>▣</b><span>Cards</span></button>
+      </div>
+      <div class="service-grid">
+        <button class="service" id="transferShortcut"><i>↗</i><span><strong>Sample Transfer</strong><small>Demo send money</small></span></button>
+        <button class="service" data-action="receive"><i>↙</i><span><strong>Receive</strong><small>Demo payment</small></span></button>
+        <button class="service" data-action="airtime"><i>☎</i><span><strong>Airtime</strong><small>Top up</small></span></button>
+        <button class="service" data-action="other"><i>⇄</i><span><strong>Other Transfers</strong><small>More services</small></span></button>
+        <button class="service" data-action="wallet"><i>▰</i><span><strong>Wallet</strong><small>Demo wallet</small></span></button>
+        <button class="service" data-action="bills"><i>▤</i><span><strong>Bills & Utilities</strong><small>Pay a bill</small></span></button>
+      </div>
+      <nav class="bottom-nav"><button class="selected">⌂<small>Home</small></button><button id="historyNav">▤<small>Transactions</small></button><button data-action="settings">⚙<small>Settings</small></button></nav>
+    </section>
+
+    <section class="screen" id="transferScreen">
+      <div class="account-card">
+        <small>From Account</small>
+        <strong>Alex Demo · Savings Account</strong>
+        <span>1********3071</span>
+      </div>
+      <div class="sender-line"><span>Name</span><strong>Alex Demo</strong></div>
+      <label class="field"><span>▥</span><input id="accountInput" inputmode="numeric" placeholder="Recipient account number"></label>
+      <p class="recipient-line" id="recipientLine">Recipient: <strong>Not selected</strong></p>
+      <label class="field"><span>▱</span><input id="amountInput" inputmode="decimal" placeholder="Amount (ETB)"></label>
+      <label class="field"><span>＋</span><input id="remarkInput" maxlength="50" placeholder="Add remark (optional)"></label>
+      <p class="helper">This demo recognizes one fictional test account.</p>
+      <button class="primary" id="continueTransfer">Continue</button>
+      <div class="tabs"><span class="active-tab">Recent Transfers</span><span>Beneficiaries</span></div>
+      <div class="recent"><span class="avatar">TD</span><div><strong>Taylor Demo</strong><small>1*******0615 · DEMO</small></div></div>
+    </section>
+
+    <section class="screen" id="confirmScreen">
+      <div class="sheet">
+        <h2>Please Confirm</h2>
+        <div class="detail"><span>From</span><strong>Alex Demo<br><small>1********3071</small></strong></div>
+        <div class="detail"><span>To</span><strong>Taylor Demo<br><small>1*******0615</small></strong></div>
+        <div class="total-row"><span>Total Amount</span><strong id="confirmAmount">0.00 <small>ETB</small></strong></div>
+        <p class="notice">DEMO ONLY — no bank account is accessed and no transfer will occur.</p>
+        <div class="button-row"><button class="secondary" id="cancelConfirm">Cancel</button><button class="primary" id="confirmContinue">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="pinScreen">
+      <div class="pin-sheet">
+        <div class="handle"></div>
+        <h2>Enter demo PIN to confirm</h2>
+        <div class="dots" id="pinDots">○ ○ ○ ○ ○ ○</div>
+        <input id="confirmPin" type="password" inputmode="numeric" maxlength="6" placeholder="Demo PIN: 123456">
+        <p class="muted tiny">Use the demo PIN only. Never enter a real banking PIN.</p>
+        <button class="primary" id="finishBtn">Confirm Demo</button>
+        <button class="text-btn" id="cancelPin">Cancel</button>
+      </div>
+    </section>
+
+    <section class="screen" id="successScreen">
+      <div class="success-head"><div class="shield">✓</div><div><h2>Demo complete</h2><p>Simulation successful</p></div></div>
+      <div class="success-card">
+        <div class="big-check">✓</div>
+        <h2>Demo Transaction Completed</h2>
+        <div class="summary-label">Transaction Summary · SAMPLE ONLY</div>
+        <p id="receiptText"></p>
+        <div class="qr-placeholder"><span>DEMO<br>QR</span></div>
+        <div class="bank-footer"><div class="mini-logo">S</div><div><strong>SamplePay Demo</strong><small>Fictional banking interface</small></div></div>
+        <div class="watermark">NOT A REAL TRANSACTION</div>
+      </div>
+      <div class="receipt-actions"><button id="printBtn">Print Demo</button><button id="shareBtn">Share Text</button></div>
+      <button class="primary" id="closeReceipt">Close</button>
+    </section>
+
+    <section class="screen" id="historyScreen">
+      <h2>Demo Transactions</h2>
+      <p class="muted">Only locally simulated activity appears here.</p>
+      <div id="historyList" class="history-list"><p class="empty">No demo transactions yet.</p></div>
+      <button class="primary" id="historyHome">Back to Home</button>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
